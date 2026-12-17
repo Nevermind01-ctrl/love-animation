@@ -4,69 +4,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>22,000 Words of Love 🌹</title>
+<title>22,000 Ways to Say I Love You 🌹</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  overflow: hidden;
-  background: radial-gradient(ellipse at center, #57152f, #180612 80%);
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at center, #641b3d, #220817 75%, #10040c);
   color: #ffd5e5;
   font-family: Georgia, serif;
   text-align: center;
 }
 
 h1 {
-  margin: 28px 10px 5px;
-  font-size: clamp(24px, 5vw, 40px);
-  color: #ffb5d1;
+  margin: 25px 10px 8px;
+  font-size: clamp(25px, 6vw, 40px);
+  color: #ffb4d0;
   text-shadow: 0 0 20px #ff4b91;
 }
 
-p { font-style: italic; }
+.subtitle {
+  font-size: 14px;
+  color: #ffd1e1;
+  margin: 8px 15px;
+}
 
-#rose {
+#roseCanvas {
   display: block;
-  width: min(95vw, 650px);
-  height: min(72vh, 650px);
+  width: min(96vw, 650px);
+  height: auto;
   margin: 0 auto;
-  overflow: visible;
-}
-
-.butterfly {
-  position: absolute;
-  font-size: 35px;
-  filter: drop-shadow(0 0 12px pink);
-  animation: fly 9s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-.b1 { top: 30%; left: 7%; }
-.b2 { top: 50%; right: 8%; animation-delay: -3s; }
-.b3 { top: 70%; left: 12%; animation-delay: -5s; }
-.b4 { top: 25%; right: 15%; animation-delay: -2s; }
-
-@keyframes fly {
-  0% { transform: translate(0,0) rotate(-15deg); }
-  30% { transform: translate(65px,-55px) rotate(20deg); }
-  60% { transform: translate(-20px,65px) rotate(-15deg); }
-  100% { transform: translate(50px,-20px) rotate(15deg); }
 }
 
 .counter {
-  color: #ffc0d9;
+  color: #ffc1d9;
   font-size: 15px;
-  margin-top: -10px;
+  margin: 5px 0 12px;
+}
+
+#status {
+  font-size: 13px;
+  color: #ffb4d0;
 }
 
 .footer {
-  color: #ffb5d1;
+  color: #ffb4d0;
   font-size: 18px;
-  margin: 12px;
+  line-height: 1.7;
+  padding: 15px 10px 30px;
   text-shadow: 0 0 12px #ff4b91;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff75ac;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
@@ -74,96 +81,143 @@ p { font-style: italic; }
 <body>
 
 <h1>22,000 Ways to Say I Love You ❤️</h1>
-<p>Every word blooms into a little piece of love.</p>
 
-<canvas id="rose"></canvas>
+<p class="subtitle">
+One feeling. Thousands of expressions. Endless love.
+</p>
 
-<div class="butterfly b1">🦋</div>
-<div class="butterfly b2">🦋</div>
-<div class="butterfly b3">🦋</div>
-<div class="butterfly b4">🦋</div>
+<canvas id="roseCanvas" width="900" height="900"></canvas>
 
 <div class="counter">
-  <span id="count">0</span> / 22,000 words of love
+  Love expressed:
+  <span id="count">0</span> / 22,000 ❤️
 </div>
 
+<div id="status">Preparing a garden of love... 🌸</div>
+
 <div class="footer">
-  One heart. 22,000 expressions. Endless love. 🌹
+  If I knew 22,000 languages,<br>
+  I would say I LOVE YOU in every one. 💗
 </div>
 
 <script>
-const canvas = document.getElementById("rose");
+"use strict";
+
+// =================================
+// 1. SETTINGS
+// =================================
+
+const canvas = document.getElementById("roseCanvas");
 const ctx = canvas.getContext("2d");
 
-const W = 900, H = 900;
-canvas.width = W;
-canvas.height = H;
+const W = 900;
+const H = 900;
+const TOTAL = 22000;
+
+const countDisplay = document.getElementById("count");
+const statusDisplay = document.getElementById("status");
+
+// =================================
+// 2. LOVE IN DIFFERENT LANGUAGES
+// =================================
 
 const words = [
-"I LOVE YOU", "TE AMO", "JE T'AIME",
-"ICH LIEBE DICH", "TI AMO", "EU TE AMO",
-"Я ТЕБЯ ЛЮБЛЮ", "愛してる", "사랑해",
-"我爱你", "أحبك", "SENI SEVIYORUM",
-"MAHAL KITA", "NAKUPENDA", "VOLIM TE",
-"TE QUIERO", "IK HOU VAN JOU",
-"אני אוהב אותך", "Σ' ΑΓΑΠΩ",
-"मुझे तुमसे प्यार है", "मैं तुमसे प्यार करता हूँ",
-"હું તને પ્રેમ કરું છું", "আমি তোমাকে ভালোবাসি",
-"நான் உன்னை காதலிக்கிறேன்",
-"నేను నిన్ను ప్రేమిస్తున్నాను",
-"ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
-"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
-"म तिमीलाई माया गर्छु",
-"THA GRAD AGAM DUIT",
-"MI AMAS VIN", "T'ESTIMO",
-"RATKAS SINUA", "KOCHAM CIĘ",
-"OBICHAM TE", "LJUBIM TE",
-"TI VOGLIO BENE", "MO NI FE",
-"AY AY AY", "YA HABIBI",
-"LOVE YOU FOREVER", "MON AMOUR"
+"I LOVE YOU ❤️",
+"TE AMO ❤️",
+"JE T'AIME ❤️",
+"ICH LIEBE DICH ❤️",
+"TI AMO ❤️",
+"EU TE AMO ❤️",
+"Я ТЕБЯ ЛЮБЛЮ ❤️",
+"愛してる ❤️",
+"사랑해 ❤️",
+"我爱你 ❤️",
+"أحبك ❤️",
+"SENI SEVIYORUM ❤️",
+"MAHAL KITA ❤️",
+"NAKUPENDA ❤️",
+"VOLIM TE ❤️",
+"TE QUIERO ❤️",
+"IK HOU VAN JOU ❤️",
+"אני אוהב אותך ❤️",
+"Σ' ΑΓΑΠΩ ❤️",
+"मैं तुमसे प्यार करता हूँ ❤️",
+"मैं तुमसे प्यार करती हूँ ❤️",
+"હું તને પ્રેમ કરું છું ❤️",
+"আমি তোমাকে ভালোবাসি ❤️",
+"நான் உன்னை காதலிக்கிறேன் ❤️",
+"నేను నిన్ను ప్రేమిస్తున్నాను ❤️",
+"ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ ❤️",
+"ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ ❤️",
+"म तिमीलाई माया गर्छु ❤️",
+"MI AMAS VIN ❤️",
+"T'ESTIMO ❤️",
+"KOCHAM CIĘ ❤️",
+"OBICHAM TE ❤️",
+"LJUBIM TE ❤️",
+"MON AMOUR ❤️",
+"LOVE YOU FOREVER ❤️",
+"TI VOGLIO BENE ❤️",
+"MA ARMastAN SIND ❤️",
+"MO NI FE ❤️",
+"THA GRAD AGAM DUIT ❤️",
+"TE IUBESC ❤️",
+"JEG ELSKER DEG ❤️",
+"MAGAL KITA ❤️",
+"NAZAR NA LAGE ❤️",
+"MY HEART IS YOURS ❤️",
+"ALWAYS AND FOREVER ❤️"
 ];
+
+// =================================
+// 3. CREATE ROSE SHAPE
+// =================================
 
 const mask = document.createElement("canvas");
 mask.width = W;
 mask.height = H;
+
 const m = mask.getContext("2d");
 
-// Create the rose silhouette.
-function ellipse(x, y, rx, ry, angle, color) {
+function ellipse(x, y, rx, ry, angle) {
   m.save();
   m.translate(x, y);
   m.rotate(angle);
-  m.fillStyle = color;
+  m.fillStyle = "#fff";
   m.beginPath();
   m.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
   m.fill();
   m.restore();
 }
 
-m.fillStyle = "#fff";
+// Outer rose petals
+for (let i = 0; i < 14; i++) {
+  const angle = i * Math.PI * 2 / 14;
 
-// Rose petals
-for (let i = 0; i < 12; i++) {
-  let a = i * Math.PI * 2 / 12;
   ellipse(
-    450 + Math.cos(a) * 105,
-    330 + Math.sin(a) * 105,
-    105, 145, a, "#fff"
+    450 + Math.cos(angle) * 105,
+    330 + Math.sin(angle) * 105,
+    105,
+    145,
+    angle
   );
 }
 
 // Inner petals
-for (let i = 0; i < 8; i++) {
-  let a = i * Math.PI * 2 / 8;
+for (let i = 0; i < 10; i++) {
+  const angle = i * Math.PI * 2 / 10;
+
   ellipse(
-    450 + Math.cos(a) * 48,
-    330 + Math.sin(a) * 48,
-    75, 110, a, "#fff"
+    450 + Math.cos(angle) * 48,
+    330 + Math.sin(angle) * 48,
+    72,
+    105,
+    angle
   );
 }
 
-// Centre
-ellipse(450, 330, 65, 75, 0, "#fff");
+// Rose centre
+ellipse(450, 330, 65, 72, 0);
 
 // Stem
 m.strokeStyle = "#fff";
@@ -171,95 +225,260 @@ m.lineWidth = 30;
 m.lineCap = "round";
 m.beginPath();
 m.moveTo(450, 430);
-m.bezierCurveTo(440, 530, 470, 610, 445, 750);
+m.bezierCurveTo(440, 530, 475, 620, 450, 765);
 m.stroke();
 
 // Leaves
-ellipse(370, 570, 100, 40, -0.5, "#fff");
-ellipse(515, 660, 100, 40, 0.5, "#fff");
+ellipse(370, 570, 100, 40, -0.5);
+ellipse(530, 665, 105, 42, 0.5);
 
-// Find points inside the rose.
+// =================================
+// 4. FIND ROSE PIXELS
+// =================================
+
 const pixels = m.getImageData(0, 0, W, H).data;
 const points = [];
 
 for (let y = 0; y < H; y += 3) {
   for (let x = 0; x < W; x += 3) {
     if (pixels[(y * W + x) * 4 + 3] > 100) {
-      points.push({x, y});
+      points.push({ x, y });
     }
   }
 }
 
-// Shuffle points.
-for (let i = points.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [points[i], points[j]] = [points[j], points[i]];
-}
+// =================================
+// 5. DRAW 22,000 LOVE EXPRESSIONS
+// =================================
 
-// Draw the 22,000 love expressions into a static layer.
 const artwork = document.createElement("canvas");
 artwork.width = W;
 artwork.height = H;
+
 const a = artwork.getContext("2d");
 
-const TOTAL = 22000;
+const colors = [
+  "#ffb5d1",
+  "#ff6fa7",
+  "#ff8bb9",
+  "#ffffff",
+  "#ffcfdf",
+  "#f94e91"
+];
 
-for (let i = 0; i < TOTAL; i++) {
-  const p = points[i % points.length];
-  const word = words[i % words.length];
+let current = 0;
 
-  a.save();
-  a.translate(
-    p.x + (Math.random() - .5) * 2,
-    p.y + (Math.random() - .5) * 2
-  );
+function drawBatch() {
 
-  a.rotate((Math.random() - .5) * .25);
-  a.font = `${6 + Math.random() * 2}px Georgia`;
+  const end = Math.min(current + 250, TOTAL);
 
-  const colors = [
-    "#ffb5d1", "#ff6fa7", "#ff8bb9",
-    "#ffffff", "#ffcfdf", "#f94e91"
-  ];
+  for (let i = current; i < end; i++) {
 
-  a.fillStyle = colors[i % colors.length];
-  a.fillText(word, 0, 0);
-  a.restore();
+    const p = points[
+      Math.floor(i * points.length / TOTAL)
+    ];
+
+    const word = words[i % words.length];
+
+    a.save();
+
+    a.translate(p.x, p.y);
+    a.rotate(Math.sin(i * 0.5) * 0.08);
+
+    a.font = `${6 + (i % 3)}px Georgia`;
+    a.fillStyle = colors[i % colors.length];
+
+    a.fillText(word, 0, 0);
+
+    a.restore();
+  }
+
+  current = end;
+
+  countDisplay.textContent =
+    current.toLocaleString();
+
+  statusDisplay.textContent =
+    "Planting 22,000 little expressions of love... 🌷";
+
+  if (current < TOTAL) {
+    requestAnimationFrame(drawBatch);
+  } else {
+    statusDisplay.textContent =
+      "Your rose is ready to bloom! ❤️";
+
+    requestAnimationFrame(animateBloom);
+  }
 }
 
-// Bloom animation.
-let start = null;
-const count = document.getElementById("count");
+// =================================
+// 6. BUTTERFLIES MADE OF WORDS
+// =================================
 
-function animate(time) {
-  if (!start) start = time;
+function drawButterfly(x, y, size, time, phase) {
 
-  const progress = Math.min((time - start) / 4500, 1);
+  const flap = Math.sin(time * 0.006 + phase);
+  const spread = 0.65 + Math.abs(flap) * 0.35;
 
-  // Smooth flower opening
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.scale(size / 100, size / 100);
+
+  ctx.shadowColor = "#ff75b4";
+  ctx.shadowBlur = 12;
+
+  const wingWords = [
+    "LOVE", "AMOUR", "TE AMO",
+    "FOREVER", "HEART", "愛"
+  ];
+
+  // Four word-shaped wings
+  for (let side of [-1, 1]) {
+    for (let upper of [-1, 1]) {
+
+      ctx.save();
+
+      ctx.scale(side * spread, upper);
+
+      ctx.beginPath();
+      ctx.ellipse(36, -23, 32, 23, 0, 0, Math.PI * 2);
+      ctx.clip();
+
+      ctx.fillStyle = "#ffb4d0";
+      ctx.globalAlpha = 0.9;
+
+      for (let j = 0; j < 9; j++) {
+        ctx.font = "bold 7px Georgia";
+        ctx.fillText(
+          wingWords[j % wingWords.length],
+          10 + (j % 3) * 20,
+          -40 + Math.floor(j / 3) * 15
+        );
+      }
+
+      ctx.restore();
+    }
+  }
+
+  // Butterfly body
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#ffe0ed";
+  ctx.fillRect(-2, -28, 4, 60);
+
+  // Antennae
+  ctx.strokeStyle = "#ffc1d9";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0, -27);
+  ctx.lineTo(-10, -43);
+  ctx.moveTo(0, -27);
+  ctx.lineTo(10, -43);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+// =================================
+// 7. BLOOM ANIMATION
+// =================================
+
+let bloomStart = null;
+
+function animateBloom(time) {
+
+  if (!bloomStart) bloomStart = time;
+
+  const progress = Math.min(
+    (time - bloomStart) / 4500, 1
+  );
+
   const ease = 1 - Math.pow(1 - progress, 4);
   const scale = 0.05 + ease * 0.95;
 
   ctx.clearRect(0, 0, W, H);
+
+  // Glowing rose
   ctx.save();
+
   ctx.translate(W / 2, H / 2);
   ctx.scale(scale, scale);
   ctx.translate(-W / 2, -H / 2);
 
   ctx.globalAlpha = ease;
   ctx.shadowColor = "#ff4b91";
-  ctx.shadowBlur = 14;
+  ctx.shadowBlur = 18;
+
   ctx.drawImage(artwork, 0, 0);
 
   ctx.restore();
 
-  count.textContent = Math.floor(TOTAL * ease)
-    .toLocaleString();
+  // Butterflies fly around the flower
+  const butterflies = [
+    { angle: 0, radius: 300, size: 75, phase: 0 },
+    { angle: 2.2, radius: 330, size: 65, phase: 2 },
+    { angle: 4.3, radius: 280, size: 80, phase: 4 }
+  ];
 
-  requestAnimationFrame(animate);
+  for (const b of butterflies) {
+
+    const angle = time * 0.00035 + b.angle;
+
+    const x = 450 + Math.cos(angle) * b.radius;
+    const y = 370 + Math.sin(angle) * b.radius * 0.72;
+
+    drawButterfly(x, y, b.size, time, b.phase);
+  }
+
+  // Sparkles
+  for (let i = 0; i < 35; i++) {
+
+    const x = (i * 137 + time * 0.015) % W;
+    const y = (i * 83) % H;
+
+    ctx.fillStyle = "#ffd1e5";
+    ctx.globalAlpha =
+      0.3 + Math.abs(Math.sin(time * 0.002 + i)) * 0.7;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animateBloom);
 }
 
-requestAnimationFrame(animate);
+// =================================
+// 8. FLOATING HEARTS
+// =================================
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = ["♥", "♡", "✧"][Math.floor(Math.random() * 3)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 650);
+
+// =================================
+// 9. START
+// =================================
+
+drawBatch();
+
 </script>
 
 </body>
